@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+/* Portfolio Custom Classes */
+@layer components {
+  /* Background */
+  .bg-main { @apply bg-gradient-to-br from-slate-900 via-slate-800 to-blue-900; }
+  .bg-element-blue { @apply bg-blue-500/10; }
+  .bg-element-cyan { @apply bg-cyan-400/8; }
+  .bg-element-rose { @apply bg-rose-500/6; }
+  
+  /* Text */
+  .text-primary { @apply text-white; }
+  .text-secondary { @apply text-slate-300; }
+  .text-accent { @apply text-cyan-400; }
+  .text-warm { @apply text-rose-400; }
+  
+  /* Buttons */
+  .btn-primary { @apply bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-blue-500/25 hover:shadow-cyan-500/30; }
+  
+  
+  /* Borders */
+  .border-cyan { @apply border-cyan-400/30; }
+  .border-rose { @apply border-rose-500/80; }
+  
+  /* Gradients */
+  .gradient-hexagon { @apply bg-gradient-to-br from-blue-500/20 to-cyan-500/20; }
+  .gradient-overlay { @apply bg-gradient-to-br from-blue-600/10 to-transparent; }
+  
+  /* Glow */
+  .glow-blue { @apply bg-blue-500/15; }
+  .glow-cyan { @apply bg-cyan-400/20; }
+}
