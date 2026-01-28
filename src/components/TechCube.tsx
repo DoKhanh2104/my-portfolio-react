@@ -14,17 +14,14 @@ import {
   SiGit,
 } from 'react-icons/si'
 
-// Particle system component
 function ParticleSystem() {
   const pointsRef = useRef<Mesh>(null)
   const [particleCount] = useState(500)
 
-  // Create particle positions using useMemo to avoid Math.random() in render
   const { positions, colors } = useMemo(() => {
     const pos = new Float32Array(particleCount * 3)
     const col = new Float32Array(particleCount * 3)
 
-    // Use deterministic random function
     const seed = 12345
     const random = (index: number) => {
       const x = Math.sin(seed + index) * 10000
@@ -143,7 +140,7 @@ const TechCube = () => {
   ]
 
   return (
-    <div className='h-full w-full bg-gradient-to-br from-purple-900 via-blue-900 to-pink-900 flex flex-col justify-center items-center relative'>
+    <div className='h-full w-full bg-gradient-to-br from-blue-300/20 via-blue-900 to-cyan-900 flex flex-col justify-center items-center relative'>
       {/* Loading state */}
       {isLoading && (
         <div className='absolute inset-0 flex items-center justify-center z-20'>

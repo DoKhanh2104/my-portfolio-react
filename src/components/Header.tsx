@@ -13,7 +13,7 @@ const Header = () => {
         bg-black/20 backdrop-blur-md border border-white/10 
         rounded-full shadow-lg shadow-cyan-500/10'
       >
-        <a className='text-lg font-bold text-primary' href=''>
+        <a className='text-lg font-bold text-primary' href='#hero'>
           <span className='text-accent font-semibold'>Devi</span> The Dev
         </a>
         <ul className='hidden md:flex items-center gap-6'>

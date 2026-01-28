@@ -1,32 +1,134 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
 
 /* Portfolio Custom Classes */
 @layer components {
   /* Background */
-  .bg-main { @apply bg-gradient-to-br from-slate-900 via-slate-800 to-blue-900; }
-  .bg-element-blue { @apply bg-blue-500/10; }
-  .bg-element-cyan { @apply bg-cyan-400/8; }
-  .bg-element-rose { @apply bg-rose-500/6; }
-  
+  .bg-main {
+    @apply bg-gradient-to-br from-slate-900 via-slate-800 to-blue-900;
+  }
+  .bg-element-blue {
+    @apply bg-blue-500/10;
+  }
+  .bg-element-cyan {
+    @apply bg-cyan-400/8;
+  }
+  .bg-element-rose {
+    @apply bg-rose-500/6;
+  }
+
   /* Text */
-  .text-primary { @apply text-white; }
-  .text-secondary { @apply text-slate-300; }
-  .text-accent { @apply text-cyan-400; }
-  .text-warm { @apply text-rose-400; }
-  
+  .text-primary {
+    @apply text-white;
+  }
+  .text-secondary {
+    @apply text-slate-300;
+  }
+  .text-accent {
+    @apply text-cyan-400;
+  }
+
   /* Buttons */
-  .btn-primary { @apply bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-blue-500/25 hover:shadow-cyan-500/30; }
-  
-  
+  .btn-primary {
+    @apply bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-blue-500/25 hover:shadow-cyan-500/30;
+  }
+  .btn-secondary {
+    @apply border-2 border-rose-500/80 text-rose-400 hover:bg-rose-500/10 hover:border-rose-400;
+  }
+
+  /* Layout Components */
+  .hero-container {
+    @apply w-full max-w-6xl grid grid-cols-1 md:grid-cols-2 gap-10 items-center z-10;
+  }
+  .hero-content {
+    @apply space-y-8;
+  }
+  .hero-title {
+    @apply text-6xl md:text-7xl font-bold leading-tight;
+  }
+  .hero-description {
+    @apply text-lg max-w-md leading-relaxed;
+  }
+  .social-links {
+    @apply flex gap-3;
+  }
+  .social-link {
+    @apply p-2 rounded-lg hover:bg-cyan-500/10 transition-colors;
+  }
+  .tech-cube-container {
+    @apply relative mx-auto md:w-[450px] md:h-[450px] w-full overflow-hidden;
+  }
+  .octagon-clip {
+    clip-path: polygon(
+      30% 0%,
+      70% 0%,
+      100% 30%,
+      100% 70%,
+      70% 100%,
+      30% 100%,
+      0% 70%,
+      0% 30%
+    );
+  }
+
   /* Borders */
-  .border-cyan { @apply border-cyan-400/30; }
-  .border-rose { @apply border-rose-500/80; }
-  
+  .border-cyan {
+    @apply border-cyan-400/30;
+  }
+  /* .border-rose {
+    @apply border-rose-500/80;
+  } */
+
   /* Gradients */
-  .gradient-hexagon { @apply bg-gradient-to-br from-blue-500/20 to-cyan-500/20; }
-  .gradient-overlay { @apply bg-gradient-to-br from-blue-600/10 to-transparent; }
-  
+  .gradient-hexagon {
+    @apply bg-gradient-to-br from-blue-500/20 to-cyan-500/20;
+  }
+  .gradient-overlay {
+    @apply bg-gradient-to-br from-blue-600/10 to-transparent;
+  }
+
   /* Glow */
-  .glow-blue { @apply bg-blue-500/15; }
-  .glow-cyan { @apply bg-cyan-400/20; }
+  .glow-blue {
+    @apply bg-blue-500/15;
+  }
+  .glow-cyan {
+    @apply bg-cyan-400/20;
+  }
+}
+
+@layer base {
+  @media (pointer: fine) {
+    body {
+      cursor: none;
+    }
+
+    a,
+    button,
+    input {
+      cursor: none;
+    }
+  }
+}
+
+@layer utilities {
+  @keyframes infinite-scroll {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-infinite-scroll {
+    animation: infinite-scroll 50s linear infinite;
+  }
+
+  .animate-infinite-scroll:hover {
+    animation-play-state: paused;
+  }
 }
