@@ -1,6 +1,34 @@
 import { FaEnvelope, FaGithub, FaLinkedin } from 'react-icons/fa'
+import { useState } from 'react'
+import emailjs from '@emailjs/browser'
 
 const ContactSection = () => {
+  const [isLoading, setIsLoading] = useState(false)
+  const [message, setMessage] = useState('')
+  console.log('Service ID:', import.meta.env.VITE_EMAILJS_SERVICE_ID)
+  console.log('Template ID:', import.meta.env.VITE_EMAILJS_TEMPLATE_ID)
+  console.log('Public Key:', import.meta.env.VITE_EMAILJS_PUBLIC_KEY)
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    setIsLoading(true)
+    setMessage('')
+
+    try {
+      await emailjs.sendForm(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        e.currentTarget,
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+      )
+      setMessage('Message sent successfully!')
+      ;(e.target as HTMLFormElement).reset()
+    } catch (error) {
+      setMessage('Failed to send message. Please try again.')
+    } finally {
+      setIsLoading(false)
+    }
+  }
   return (
     <div
       id='contact'
@@ -62,7 +90,7 @@ const ContactSection = () => {
           <div className='flex flex-col p-8 text-primary space-y-6 bg-black/20 backdrop-blur-md border border-white/10 rounded-2xl shadow-lg shadow-cyan-500/10'>
             <h2 className='text-2xl font-semibold mb-4'>Send me a Message</h2>
 
-            <form className='space-y-4'>
+            <form className='space-y-4' onSubmit={handleSubmit}>
               {/* Name */}
               <div>
                 <label className='block text-sm font-medium text-secondary mb-2'>
@@ -70,6 +98,8 @@ const ContactSection = () => {
                 </label>
                 <input
                   type='text'
+                  name='from_name'
+                  required
                   className='w-full px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-primary placeholder-gray-400 focus:outline-none focus:border-cyan-400/50 focus:bg-white/10 transition-all duration-300'
                   placeholder='Your name'
                 />
@@ -82,6 +112,8 @@ const ContactSection = () => {
                 </label>
                 <input
                   type='email'
+                  name='from_email'
+                  required
                   className='w-full px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-primary placeholder-gray-400 focus:outline-none focus:border-cyan-400/50 focus:bg-white/10 transition-all duration-300'
                   placeholder='your.email@example.com'
                 />
@@ -94,6 +126,8 @@ const ContactSection = () => {
                 </label>
                 <input
                   type='text'
+                  name='subject'
+                  required
                   className='w-full px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-primary placeholder-gray-400 focus:outline-none focus:border-cyan-400/50 focus:bg-white/10 transition-all duration-300'
                   placeholder='Subject of your message'
                 />
@@ -105,18 +139,34 @@ const ContactSection = () => {
                   Message
                 </label>
                 <textarea
-                  rows={1}
+                  rows={4}
+                  name='message'
+                  required
                   className='w-full px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-primary placeholder-gray-400 focus:outline-none focus:border-cyan-400/50 focus:bg-white/10 transition-all duration-300 resize-none'
                   placeholder='Your message here...'
                 ></textarea>
               </div>
 
+              {/* Status Message */}
+              {message && (
+                <div
+                  className={`text-center p-3 rounded-lg ${message.includes('successfully') ? 'bg-green-500/20 text-green-300' : 'bg-red-500/20 text-red-300'}`}
+                >
+                  {message}
+                </div>
+              )}
+
               {/* Submit Button */}
               <button
                 type='submit'
-                className='w-full px-6 py-2 rounded-lg btn-primary font-medium hover:scale-105 transition-all duration-300 mt-6'
+                disabled={isLoading}
+                className={`w-full px-6 py-2 rounded-lg font-medium transition-all duration-300 mt-6 ${
+                  isLoading
+                    ? 'bg-gray-600 cursor-not-allowed'
+                    : 'btn-primary hover:scale-105'
+                }`}
               >
-                Send Message
+                {isLoading ? 'Sending...' : 'Send Message'}
               </button>
             </form>
           </div>
