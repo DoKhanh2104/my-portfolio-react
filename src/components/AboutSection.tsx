@@ -6,7 +6,7 @@ const AboutSection = () => {
       className='flex flex-col min-h-screen justify-center items-center p-5 relative overflow-hidden bg-main'
     >
       <h1 className='text-center text-4xl font-semibold text-white my-7 pt-7'>
-        About me
+        About <span className='text-accent'>me</span>
       </h1>
       <div className='w-full max-w-6xl grid grid-cols-1 md:grid-cols-2 gap-20 items-center z-10'>
         {/* Left: Image */}
