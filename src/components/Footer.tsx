@@ -11,14 +11,15 @@ const Footer = () => {
               <span className='text-accent'>Devi</span> The Dev
             </h3>
             <p className='text-secondary text-sm'>
-              Full Stack Developer passionate about creating amazing digital experiences
+              Full Stack Developer passionate about creating amazing digital
+              experiences
             </p>
           </div>
 
           {/* Center - Social Links */}
           <div className='flex gap-4'>
             <a
-              href='https://github.com/DoKhanh2104'
+              href='https://github.com/dhqkhanh'
               target='_blank'
               rel='noopener noreferrer'
               className='p-3 bg-black/20 backdrop-blur-md border border-white/10 rounded-lg text-accent hover:bg-cyan-500/10 hover:border-cyan-400/50 transition-all duration-300 hover:scale-110'
@@ -46,7 +47,8 @@ const Footer = () => {
           {/* Right - Copyright */}
           <div className='text-center md:text-right'>
             <p className='text-secondary text-sm flex items-center gap-1'>
-              Made with <FaHeart className='text-rose-500 text-xs' /> by Do Hung Quoc Khanh
+              Made with <FaHeart className='text-rose-500 text-xs' /> by Do Hung
+              Quoc Khanh
             </p>
             <p className='text-secondary text-xs mt-1'>
               © {new Date().getFullYear()} All rights reserved

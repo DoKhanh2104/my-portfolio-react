@@ -25,6 +25,7 @@ const ContactSection = () => {
       ;(e.target as HTMLFormElement).reset()
     } catch (error) {
       setMessage('Failed to send message. Please try again.')
+      console.log(error)
     } finally {
       setIsLoading(false)
     }
@@ -66,7 +67,7 @@ const ContactSection = () => {
                 <label className='text-sm text-secondary font-medium'>
                   GitHub
                 </label>
-                <p className='text-primary'>github.com/DoKhanh2104</p>
+                <p className='text-primary'>github.com/dhqkhanh</p>
               </div>
             </div>
 

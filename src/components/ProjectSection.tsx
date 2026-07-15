@@ -8,20 +8,20 @@ const myProjects = [
     image: SpringRest,
     title: 'Java Spring REST + React',
     desc: 'Full-stack e-commerce platform with React, Spring Boot, MySQL, JWT Auth, Stripe Payment & Docker deployment',
-    githubUrl: 'https://github.com/DoKhanh2104/eazystore-fullstack',
+    githubUrl: 'https://github.com/dhqkhanh/eazystore-fullstack',
   },
   {
     image: SpringMVC,
     title: 'Java Spring MVC',
     desc: 'A modern, full-featured laptop e-commerce platform built with Spring Boot, featuring comprehensive product management, secure user authentication, and intuitive shopping experience.',
-    githubUrl: 'https://github.com/DoKhanh2104/laptop-shop-spring-mvc',
+    githubUrl: 'https://github.com/dhqkhanh/laptop-shop-spring-mvc',
   },
 
   {
     image: NodeJS,
     title: 'NodeJS + React',
     desc: 'Modern task management application built with MERN stack featuring intuitive UI, real-time updates, task filtering, pagination, and responsive design with Tailwind CSS and Radix UI components.',
-    githubUrl: 'https://github.com/DoKhanh2104/eazystore-fullstack',
+    githubUrl: 'https://github.com/dhqkhanh/eazystore-fullstack',
   },
 ]
 

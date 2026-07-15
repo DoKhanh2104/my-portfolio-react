@@ -30,7 +30,7 @@ A modern, interactive portfolio website showcasing my skills as a Full Stack Dev
 
 ```bash
 # Clone the repository
-git clone https://github.com/DoKhanh2104/my-portfolio.git
+git clone https://github.com/dhqkhanh/my-portfolio.git
 
 # Navigate to project directory
 cd my-portfolio
@@ -108,7 +108,7 @@ npm run preview
 ## 📞 Contact
 
 - **Email**: dokhanhh12.2@gmail.com
-- **GitHub**: [@DoKhanh2104](https://github.com/DoKhanh2104)
+- **GitHub**: [@DoKhanh2104](https://github.com/dhqkhanh)
 - **Facebook**: [@ohungquockhanh](https://www.facebook.com/ohungquockhanh)
 
 ## 📄 License

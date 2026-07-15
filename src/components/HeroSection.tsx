@@ -56,7 +56,7 @@ const HeroSection = () => {
             <div className='flex gap-4'>
               <a
                 target='_blank'
-                href='https://github.com/DoKhanh2104'
+                href='https://github.com/dhqkhanh'
                 className='group px-6 py-3 rounded-xl btn-primary font-medium hover:scale-105 transition-all duration-300 shadow-lg'
               >
                 View Projects
@@ -74,7 +74,7 @@ const HeroSection = () => {
               <span className='text-sm text-primary'>Follow me:</span>
               <div className='social-links'>
                 <a
-                  href='https://github.com/DoKhanh2104'
+                  href='https://github.com/dhqkhanh'
                   target='_blank'
                   rel='noopener noreferrer'
                   className='social-link text-accent'
@@ -82,7 +82,7 @@ const HeroSection = () => {
                   <FaGithub size={20} />
                 </a>
                 <a
-                  href='https://www.linkedin.com/in/kh%C3%A1nh-%C4%91%E1%BB%97-a27439385/?trk=opento_sprofile_goalscard'
+                  href='https://www.linkedin.com/in/kh%C3%A1nh-%C4%91%E1%BB%97-h%C3%B9ng-qu%E1%BB%91c-a27439385/'
                   target='_blank'
                   rel='noopener noreferrer'
                   className='social-link text-accent'
